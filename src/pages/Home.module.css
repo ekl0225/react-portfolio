@@ -1,0 +1,193 @@
+/* --------------hero----------------- */
+.Hero {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  grid-template-rows: auto auto auto;
+  grid-column-gap: 0px;
+  grid-row-gap: 20px;
+  width: 100%;
+}
+/* -------------------------------------- */
+/* ----------Font Display------------- */
+.Fonts {
+  color: var(--preset-primary-dust-storm);
+  grid-area: 1 / 1 / 2 / 2;
+  z-index: 1;
+  padding: 100px 50px 100px 150px;
+  display: flex;
+  flex-direction: column;
+  background-color: rgba(
+    43,
+    43,
+    27,
+    0.5
+  ); /* mørk grønnlig bakgrunn med 50% gjennomsiktighet */
+}
+#InstrumentSerif {
+  font-family: var(--preset-font-instrument-serif);
+  font-size: 40px;
+}
+#Italianno {
+  font-family: var(--preset-font-italianno);
+  font-size: 40px;
+}
+
+/* ----------------------------------- */
+/* ---------------Intro text------------ */
+.Intro {
+  position: relative;
+  grid-area: 1 / 2 / 3 / 3;
+  overflow: hidden;
+  flex-direction: column;
+  height: 377px;
+  background-color: rgba(
+    43,
+    43,
+    27,
+    0.5
+  ); /* mørk grønnlig bakgrunn med 50% gjennomsiktighet */
+  display: flex;
+  flex-direction: column; /* Gjør at tekstene havner under hverandre */
+  align-items: center; /* Sentrerer horisontalt */
+  justify-content: center; /* Sentrerer vertikalt */
+}
+/* Bildet dekker høyre side, full høyde */
+#WhiteFlowers {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  border-radius: 0 0 0 50%;
+  transform: rotate(-20deg); /* roter 20 grader mot venstre */
+  opacity: 0.7;
+  z-index: 0;
+  pointer-events: none;
+}
+/* Felles styling for begge tekstblokker */
+.IntroText {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  color: var(--preset-secondary-floral-white);
+  font-family: var(--preset-font-montserrat);
+  font-weight: 200;
+  font-size: large;
+  padding: 10px 20px;
+  line-height: 36px;
+  margin-right: 140px;
+  max-width: 600px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+/* bokstav med spesialfont */
+#Meaculpa {
+  font-family: var(--preset-font-mea-culpa);
+  font-size: 25px;
+  color: var(--preset-secondary-floral-white);
+  text-shadow: 0 0 5px #f0c7b8, 0 0 10px #f0c7b8, 0 0 20px #f0c7b8,
+    0 0 40px #f0c7b8;
+}
+/* ------------------------------------------------------ */
+/* -------------- Color palette section ------------------- */
+.ColorPalette {
+  grid-area: 3 / 1 / 4 / 3;
+  display: flex;
+  flex-direction: row; /* Endre til row for å plassere alt på én linje */
+  justify-content: space-evenly; /* Fordeler plass mellom seksjonene */
+  align-items: flex-start;
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+.CornerFlower {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  opacity: 0.6;
+  transform: rotate(-15deg) scaleX(-1);
+  pointer-events: none; /* Forhindrer at bildet påvirker interaksjoner med andre elementer */
+  z-index: 0;
+}
+/* ----------------------------------- */
+/* ---------color section------- */
+#Title {
+  font-family: var(--preset-font-italianno);
+  font-size: 2.3rem;
+  color: var(--preset-primary-dust-storm);
+  margin-bottom: 10px;
+  text-align: center;
+}
+.HelpText {
+  font-size: 0.85rem;
+  color: var(--preset-primary-dust-storm);
+  margin-top: -5px;
+  margin-bottom: 12px;
+  opacity: 0.8;
+  font-family: var(--preset-font-montserrat);
+}
+#PrimaryColors > .Colors {
+  position: relative; /* Sikre at innholdet er plassert korrekt */
+  z-index: 1; /* Tvinge innholdet til å være over bildet */
+}
+#PrimaryColors {
+  position: relative;
+  z-index: 1;
+  padding-left: 50px;
+  width: 50%;
+}
+#PrimaryColors,
+#SecondaryColors {
+  display: flex;
+  flex-direction: column; /* Fargene vises vertikalt i hver seksjon */
+  align-items: center;
+  justify-content: flex-start; /* Fargene stables fra toppen */
+}
+/* ----------------------------------- */
+/* ---------------Color Definitions ----------------*/
+
+.Pinetree {
+  border: 2px solid var(--preset-primary-silver-pink);
+}
+.ColorItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 10px;
+  font-family: var(--preset-font-montserrat);
+  font-size: 0.8rem;
+  color: var(--preset-primary-dust-storm);
+  text-align: center;
+}
+.Colors {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.Primary,
+.Secondary {
+  width: 80px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+.Primary:hover,
+.Secondary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+/* -------------------------------------------- */
+/* ------------typewriter ----------------*/
+
+@keyframes blink {
+  0%,
+  50% {
+    opacity: 1;
+  }
+  50.01%,
+  100% {
+    opacity: 0;
+  }
+}

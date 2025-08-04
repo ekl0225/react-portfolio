@@ -1,0 +1,150 @@
+/* =============================== */
+/* -------- BURGER IKON --------- */
+/* =============================== */
+.burgerMenu {
+  position: absolute;
+  top: 30px;
+  left: 30px;
+  height: 27px;
+  width: 27px;
+  cursor: pointer;
+  z-index: 1002;
+  transition: all 0.3s ease-in-out;
+}
+
+.burgerMenu.close {
+  position: fixed;
+}
+
+.burgerMenu span,
+.burgerMenu span::before,
+.burgerMenu span::after {
+  background: var(--preset-primary-tumble-weed);
+  display: block;
+  height: 2px;
+  width: 27px;
+  position: absolute;
+  content: "";
+  transition: 0.3s ease-in-out;
+}
+
+.burgerMenu span {
+  top: 13px;
+  right: 0;
+}
+
+.burgerMenu span::before {
+  top: -10px;
+  left: 0;
+}
+
+.burgerMenu span::after {
+  top: 10px;
+  left: 0;
+}
+
+.burgerMenu.close span {
+  transform: rotate(-45deg);
+}
+
+.burgerMenu.close span::before {
+  top: 0;
+  transform: rotate(90deg);
+}
+
+.burgerMenu.close span::after {
+  top: 0;
+  transform: rotate(90deg);
+  opacity: 0;
+  width: 0;
+}
+
+/* =============================== */
+/* -------- BURGER-MENY --------- */
+/* =============================== */
+.menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 60%; /* litt bredere for mobil */
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+  background: var(--preset-secondary-black-olive);
+  z-index: 1000;
+  text-align: center;
+  overflow: hidden;
+  transition: all 0.3s ease-in-out;
+}
+
+.menu.overlay {
+  height: 100%;
+  visibility: visible;
+  opacity: 0.95;
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 100px 0 0;
+}
+
+.menu li {
+  margin-bottom: 30px;
+}
+
+.menu a {
+  color: var(--preset-primary-dust-storm);
+  font-size: 28px;
+  text-decoration: none;
+  transition: text-decoration 0.2s ease;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+}
+
+/* === VISNING PÅ SKJERMER >= 768px === */
+@media (min-width: 768px) {
+  .burgerMenu {
+    display: none; /* skjul burgerikon */
+  }
+
+  .menu {
+    display: flex !important; /* vis meny som horisontal flex */
+    position: static;
+    width: auto;
+    height: auto;
+    opacity: 1;
+    visibility: visible;
+    background: transparent;
+    overflow: visible;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .menu ul {
+    display: flex;
+    padding: 0;
+  }
+
+  .menu li {
+    margin: 0 20px;
+  }
+
+  .menu a {
+    font-size: 1rem;
+    color: var(--preset-secondary-black-olive);
+    text-decoration: none;
+    border: 2px solid var(--preset-secondary-black-olive);
+    padding: 10px 40px;
+    transition: background-color 0.3s, color 0.3s;
+  }
+
+  .menu a:hover {
+    color: var(--preset-secondary-floral-white);
+    background-color: var(--preset-secondary-black-olive);
+  }
+}
+
+

@@ -1,0 +1,74 @@
+/* -------- ColorBox style -------- */
+
+.ColorItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 10px;
+  font-family: var(--preset-font-montserrat);
+  font-size: 0.8rem;
+  color: var(--preset-primary-dust-storm);
+  text-align: center;
+}
+
+.Colors {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+}
+
+.Primary,
+.Secondary {
+  width: 80px;
+  height: 40px;
+  cursor: pointer;
+  border-radius: 8px;
+  transition: transform 0.2s ease;
+}
+
+.Primary:hover,
+.Secondary:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Funksjonell boks med kopi-knapp */
+.ColorBox {
+  width: 80px;
+  height: 40px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--preset-secondary-floral-white);
+  border-radius: 0;
+  z-index: 1;
+  transition: background-color 0.2s ease;
+}
+
+.CopyLabel {
+  opacity: 0;
+  font-size: 0.9rem;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 2;
+}
+
+.ColorBox:hover .CopyLabel {
+  opacity: 1;
+}
+
+/* Hover-effekt */
+.ColorBox::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0);
+  transition: background-color 0.2s ease;
+  z-index: 0;
+}
+
+.ColorBox:hover::after {
+  background-color: rgba(0, 0, 0, 0.2);
+}
